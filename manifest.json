@@ -1,10 +1,13 @@
 {
-  "id": "obsidian-memos",
-  "name": "Obsidian Memos",
-  "description": "A plugin for capturing ideas in Obsidian",
-  "version": "1.9.7",
-  "author": "Boninall",
-  "authorUrl": "https://github.com/Quorafind/",
+  "id": "obsidian-memos-enhanced",
+  "name": "Memos Enhanced",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Enhanced Memos plugin with 19 checkbox types, vault tag scanning, and auto date prefix",
+  "author": "MiniMax Agent",
+  "authorUrl": "https://github.com/yourusername",
   "isDesktopOnly": false,
-  "minAppVersion": "0.14.0"
+  "fundingUrl": {
+    "Buy Me a Coffee": "https://buymeacoffee.com/yourusername"
+  }
 }

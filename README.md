@@ -1,105 +1,76 @@
-# Obsidian Memos
+---
+AIGC:
+    ContentProducer: Minimax Agent AI
+    ContentPropagator: Minimax Agent AI
+    Label: AIGC
+    ProduceID: "00000000000000000000000000000000"
+    PropagateID: "00000000000000000000000000000000"
+    ReservedCode1: 304502200700cd89877298e260cbd14e916b3520f6cdfac19b3a464d52c95401eebac257022100867fc9167b3f10274ac22efe518fe924290a845987b07ef55581522dc76ab033
+    ReservedCode2: 30440220127b60a64d43296a06cc3635950a7e09be383f3c3572775d03f3c93244f0fbab022003beb2c769696d5b4acdf98777d8faabe5f78fe4727789fb2811df56c1e405e5
+---
 
-[中文文档](./document/chinese.md)
+# Obsidian Memos Enhanced
 
-> Memos 2.0.x is ready for test, if you are interested in it, please contact me @Boninall via Obsidian discord OR mail: Bonopengate@gmail.com
-> 
-> Memos 2.0.x 正在封闭测试中，如果你对此感兴趣，请在 Obsidian discord 上联系我 @Boninall 或者邮件：Bonopengate@gmail.com
+基于 [Obsidian Memos](https://github.com/bonall/obsidian-memos-plugin) 的增强版本，新增以下功能：
 
-A new way for you to quick capture an idea in Obsidian. Which is highly based on the awesome open source project: [memos](https://github.com/justmemos/memos) and awesome service: [flomo](https://flomoapp.com/).
+## 新增功能
 
-![](https://raw.githubusercontent.com/Quorafind/Obsidian-Memos/main/document/Memos-Desktop.png)
-![](https://raw.githubusercontent.com/Quorafind/Obsidian-Memos/main/document/Memos-Mobile.png)
+### 1. 19种复选框类型
+支持以下复选框类型：
+- `[ ]` 待办事项（默认）
+- `[?]` 未解答问题
+- `[!]` 重要事项
+- `[I]` 想法灵感
+- `[*]` 小技巧
+- `[i]` 外部信息
+- `["]` 引用摘录
+- `[b]` 读书标注
+- `[f]` 痛点灵感
+- `[u]` 大成功
+- `[d]` 大失败
+- `[k]` 关键要点
+- `[w]` 胜利成果
+- `[<]` 计划安排
+- `[>] ` 约定日期
+- `[p]` 优点列表
+- `[c]` 缺点列表
+- `[l]` 地点记录
+- `[S]` 储蓄节省
 
-## Introduction
+### 2. 保险库标签自动扫描
+输入`#`时自动扫描整个保险库收集所有标签，支持：
+- 普通标签（#tag）
+- Frontmatter中的tags
+- yaml-tags格式
 
-1. All the memos come from your daily notes, this requires the 'Daily Notes Plugin' to be enabled for this plugin to work.
-2. Memos are taken from below the header you set in the configuration under 'Process Memos below' this is `# Journal` by default.
-3. Memos are created under the heading set in the configuration as 'Insert After' this is `# Journal` by default(Now you can set it to any other heading you like).
-4. When you create a query, a query.md file will be generated automatically in your daily note folder.
-5. When you delete a memo, it will send to the delete.md in your daily note folder, please don't edit it directly.
+### 3. 自动添加创建日期前缀（可选）
+在设置中启用后，创建备忘录（非任务类型）时自动添加格式为`➕ YYYY-MM-DD`的前缀。
 
-## How to Use
+## 安装方法
 
-1. First you ensure you have the 'Daily notes' plugin (the core plugin of Obsidian) enabled.
-2. Then, you should check the setting to set your header to process below and insert new memos below, OR leave blank to write the entries to the bottom of the daily file.
-3. Open memos and then click on 'NOTEIT'.
-4. If you allow comments one Memos, you need to ensure you have the 'dataview' plugin  enabled
+### 方法1：手动安装
+1. 下载最新版本的`obsidian-memos-enhanced.zip`
+2. 解压到Obsidian插件目录：`<vault>/.obsidian/plugins/`
+3. 在Obsidian设置中启用插件
 
-A entry will be added to your daily note using a bullet format with the current time.
-
-### Example
-
-```markdown
-- 22:15 {Contents of memo you entered}
+### 方法2：从源码编译
+```bash
+cd obsidian-memos-enhanced
+npm install
+npm run build
 ```
 
-It uses the following formats when parsing to add memos to the list:
+## 与原版差异
 
-- `- 19:00` in daily notes.
-- `- [ ] 19:00` in daily notes.
+本版本在原版基础上修改了以下文件：
+- `src/checkboxTypes.ts` - 新增19种复选框类型配置
+- `src/TypeSelector.tsx` - 新增类型选择器组件
+- `src/MemoEditor.tsx` - 集成类型选择功能
+- `src/obTagSuggester.ts` - 增强标签扫描功能
+- `src/obCreateMemo.ts` - 添加日期前缀逻辑
+- `src/setting.ts` - 添加自动日期设置选项
+- `src/memos.ts` - 导出新增的全局变量
 
-## Features
+## 许可证
 
-### Memos list
-
-Show all memos that from your daily notes, so you can read them in one page.
-
-### Share memo and timeline
-
-You can share any memo and daily memo through image.
-
-### Tag list
-
-Build in tag list for JUST memos. The build in tag list will show the tags in your memos. 
-
-### Query list
-
-You can set queries that contains more than one variable to query memos. You can add it\pin it\Delete it. 
-
-### Memos Heatmap
-
-You have a github heatmap like view to see your memos amount everyday, like dots in calendar. But all of them is clickable to filter that day's memos.
-
-### User banner 
-
-You can set your name in setting ,so don't forget to do it. And you can find the setting and trash box for memos when you click on the three dots near the user name.
-
-In each memo, you can used MARK to make it link to another memo. And you can delete it, share it and so on.
-
-TIPS: 
-
-1. you can double click on the memo to edit the memo.
-2. Ctrl+click to jump to the source of the memo.
-
-### Search and filter
-
-Every time, you search in memos will filter the memos that matched (which are showed in one page), and in memos, there are already four build-in filters to help you for using memos easily.
-
-### More in settings
-
-You can find many interesting stuff in settings, don't hesitate to try them.
-
-### Set different color for the heatmap:
-
-You can download css snippet here: [Heatmap-color](./document/Heatmap-css-snippet.css)
-
-## How to Install
-
-### From Plugin Market in Obsidian
-
-💜: Directly install from Obsidian Market.
-
-### From BRAT
-
-🚗: Add `Quorafind/Obsidian-Memos` to BRAT.
-
-### Download Manually
-
-🚚: Download the latest release. Extract and put the three files (main.js, manifest.json, styles.css) to folder `{{obsidian_vault}}/.obsidian/plugins/Obsidian-Memos`. 
-
-## Say Thank You
-
-If you are enjoy using Obsidian-Memos then please support my work and enthusiasm by buying me a coffee on [https://www.buymeacoffee.com/boninall](https://www.buymeacoffee.com/boninall).
-
-<a href="https://www.buymeacoffee.com/boninall"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=boninall&button_colour=6495ED&font_colour=ffffff&font_family=Lato&outline_colour=000000&coffee_colour=FFDD00"></a>
+MIT License
